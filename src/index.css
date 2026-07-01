@@ -1,0 +1,447 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+/* ─── RESET & BASE ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-deep: #080c14;
+  --bg-surface: #0e1420;
+  --bg-card: #121926;
+  --bg-card-hover: #161f30;
+
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+
+  --accent-violet: #7c6ff7;
+  --accent-cyan: #38d9f5;
+  --accent-mint: #2eeaaa;
+  --accent-rose: #ff5e84;
+  --accent-amber: #ffc84a;
+
+  --gradient-primary: linear-gradient(135deg, #7c6ff7, #38d9f5);
+  --gradient-success: linear-gradient(135deg, #2eeaaa, #38d9f5);
+  --gradient-danger: linear-gradient(135deg, #ff5e84, #ff8c42);
+  --gradient-card-top: linear-gradient(90deg, #7c6ff7, #38d9f5);
+
+  --text-primary: #f0f4ff;
+  --text-secondary: #8b95b0;
+  --text-muted: #4a5568;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow-violet: 0 0 30px rgba(124, 111, 247, 0.25);
+  --shadow-glow-cyan: 0 0 30px rgba(56, 217, 245, 0.2);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ─── AURORA BACKGROUND ─────────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-deep);
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+body::before {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(124, 111, 247, 0.18), transparent 70%);
+  top: -180px;
+  left: -200px;
+}
+
+body::after {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(56, 217, 245, 0.14), transparent 70%);
+  bottom: -160px;
+  right: -180px;
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 40px) scale(1.08); }
+}
+
+/* ─── LAYOUT CONTAINER ──────────────────────────────────────────── */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── HEADER ────────────────────────────────────────────────────── */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 44px;
+  letter-spacing: -0.5px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: 99px;
+  margin: 14px auto 0;
+}
+
+/* ─── FORM PANEL ────────────────────────────────────────────────── */
+.form {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 28px 24px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: border-color 0.3s;
+}
+
+.form:focus-within {
+  border-color: rgba(124, 111, 247, 0.35);
+}
+
+.form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.form input::placeholder {
+  color: var(--text-muted);
+}
+
+.form input:focus {
+  border-color: var(--accent-violet);
+  background: rgba(124, 111, 247, 0.07);
+  box-shadow: 0 0 0 3px rgba(124, 111, 247, 0.18);
+}
+
+.form button {
+  padding: 13px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.25s, transform 0.2s, box-shadow 0.25s;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(124, 111, 247, 0.35);
+}
+
+.form button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(124, 111, 247, 0.5);
+}
+
+.form button:active {
+  transform: translateY(0);
+}
+
+/* ─── SEARCH + FILTER BAR ───────────────────────────────────────── */
+.search-bar-wrapper {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+/* Targets inline-styled search inputs — override inline styles */
+.container > div > input[type="text"],
+.container > div > select {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  outline: none !important;
+  transition: border-color 0.25s, box-shadow 0.25s !important;
+}
+
+.container > div > input[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+.container > div > input[type="text"]:focus,
+.container > div > select:focus {
+  border-color: rgba(56, 217, 245, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(56, 217, 245, 0.12) !important;
+}
+
+.container > div > select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* ─── STATS STRIP ───────────────────────────────────────────────── */
+.container > div[style*="space-between"] {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-md) !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.container > div[style*="space-between"] span:first-child::before {
+  content: "👥 ";
+}
+
+.container > div[style*="space-between"] span:last-child::before {
+  content: "🔍 ";
+}
+
+/* ─── EMPLOYEE GRID ─────────────────────────────────────────────── */
+.employee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+/* ─── EMPLOYEE CARD ─────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.3s,
+              border-color 0.3s,
+              background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-card-top);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* Subtle shimmer orb */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(124, 111, 247, 0.08), transparent 70%);
+  pointer-events: none;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-card), var(--shadow-glow-violet);
+  border-color: rgba(124, 111, 247, 0.3);
+  background: var(--bg-card-hover);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  letter-spacing: -0.2px;
+  padding-right: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Department badge */
+.card p:first-of-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  background: rgba(56, 217, 245, 0.1);
+  border: 1px solid rgba(56, 217, 245, 0.2);
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.card p:first-of-type strong {
+  display: none;
+}
+
+/* Salary row */
+.card p:last-of-type {
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  letter-spacing: -0.5px;
+}
+
+.card p:last-of-type strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* ─── CARD BUTTONS ──────────────────────────────────────────────── */
+.edit-btn,
+.delete-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.edit-btn {
+  background: rgba(56, 217, 245, 0.12);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(56, 217, 245, 0.25);
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.edit-btn:hover {
+  background: rgba(56, 217, 245, 0.2);
+  box-shadow: 0 4px 16px rgba(56, 217, 245, 0.2);
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  background: rgba(255, 94, 132, 0.1);
+  color: var(--accent-rose);
+  border: 1px solid rgba(255, 94, 132, 0.22);
+  margin-top: 0;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 94, 132, 0.18);
+  box-shadow: 0 4px 16px rgba(255, 94, 132, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ─── EMPTY STATE ───────────────────────────────────────────────── */
+.no-data {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-top: 60px;
+  padding: 60px 20px;
+  border: 1px dashed rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+}
+
+.no-data::before {
+  content: "🗂️";
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124, 111, 247, 0.35); border-radius: 99px; }
+
+/* ─── REDUCED MOTION ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+  .card, .form button, .edit-btn, .delete-btn { transition: none; }
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  body { padding: 24px 14px 40px; }
+  h1 { font-size: 1.7rem; margin-bottom: 28px; }
+  .form { padding: 20px 16px; gap: 10px; }
+  .form input { min-width: 100%; }
+  .employee-grid { grid-template-columns: 1fr; gap: 16px; }
+}
