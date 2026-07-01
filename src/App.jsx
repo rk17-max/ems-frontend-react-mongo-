@@ -94,14 +94,14 @@ salary: employee.salary,
 });
 
 
-setEditId(employee.id);
+setEditId(employee._id);
 
 };
 
 // DELETE EMPLOYEE
-const deleteEmployee = async (id) => {
+const deleteEmployee = async (_id) => {
 try {
-await fetch(`${API_URL}/${id}`, {
+await fetch(`${API_URL}/${_id}`, {
 method: "DELETE",
 });
 
@@ -260,7 +260,7 @@ return ( <div className="container"> <h1>Employee Management System</h1>
 
           <button
             className="delete-btn"
-            onClick={() => deleteEmployee(employee.id)}
+            onClick={() => deleteEmployee(employee._id)}
           >
             Delete
           </button>
