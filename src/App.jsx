@@ -14,7 +14,7 @@ salary: "",
 const [searchTerm, setSearchTerm] = useState("");
 const [departmentFilter, setDepartmentFilter] = useState("");
 
-const API_URL = "http://localhost:5100/employees";
+const API_URL = "https://ems-backend-mongo.vercel.app/employees";
 
 // FETCH EMPLOYEES
 const getEmployees = async () => {
